@@ -1,0 +1,43 @@
+######## RUN INSTRUCTIONS ########
+
+## FORTRAN EXECUTABLE ##
+
+Compile the program first (see the README file in the src directory). Then, while in this directory (run folder), run:
+
+    ../src/epidemic input.dat
+
+The program reads the parameters from "input.dat" (or however the input data file is called), prints
+its progress and a summary on the screen, and writes "output_counts.dat" (number of healthy, sick and
+immune walkers at each time step) and "output_grid.xyz" (grid configurations of the walkers).
+
+Each run overwrites the two output files, whose names are specified inside "input.dat" as parameters.
+
+To change a parameter without editing input.dat, add it after the input file. For example:
+
+    ../src/epidemic input.dat p_c=0.2 seed=7
+
+Help: ../src/epidemic -h
+
+NOTE: input.dat must end with a line break after the final "/".
+Otherwise, the program stops with an "End of file" error.
+
+## PLOTS ## (need Python 3 with numpy and matplotlib)
+
+In this directory, run:
+
+    python3 plot_counts.py counts.png output_counts.dat    # (sick and immune walkers at every time step)
+    python3 plot_grid.py grid.png output_grid.xyz -1       # (-1 means "print the last configuration"; 0 selects the first instead)
+
+## TESTS OF PART 3 ## (3 tests of 5 runs each, and their plots):
+
+In this directory, run:
+
+    chmod u+x run_tests.sh     # (give user the execute right for the bash script)
+    ./run_tests.sh             # (run the script)
+
+In the tests, the runs' screen output is saved in .log files (one for each test).
+
+The test for population density uses a different Python script to the two described above: "plot_countsper100.py".
+It is similar to "plot_counts.py", and its command-line structure is identical, but it divides the count data
+by the total number of walkers, so that the percentages of sick and immune walkers are plotted instead of the raw counts.
+This is useful for comparing test runs with different numbers of walkers.

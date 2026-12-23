@@ -1,0 +1,17 @@
+######## COMPILATION INSTRUCTIONS ########
+
+The compilation needs gfortran and make.
+
+To create the executable "epidemic", run the following command in this directory (src folder):
+
+    make
+
+To delete the files created by the compilation, run:
+
+    make clean
+
+Without make, the compilation can be done instead with the following command (the order of the .f90 files matters):
+
+    gfortran -O2 -o epidemic mtfort90.f90 parameters_mod.f90 walkers_mod.f90 output_mod.f90 epidemic_main.f90
+
+To run the program, see the README file in the run directory.

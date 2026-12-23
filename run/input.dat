@@ -1,0 +1,14 @@
+&init_params
+    N = 50
+    M = 1000
+    n_steps = 2000
+    n0_sick = 5
+    frac0_vaxx = 0.0
+    p_c = 0.1
+    p_h = 0.01
+    seed = 12345
+    print_interval = 100
+    xyz_interval = 20
+    counts_file = "output_counts.dat"
+    xyz_file = "output_grid.xyz"
+/

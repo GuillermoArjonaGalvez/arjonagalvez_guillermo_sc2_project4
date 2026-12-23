@@ -1,0 +1,20 @@
+# Files made by the compiler (make creates them again when needed)
+*.o
+*.mod
+src/epidemic
+
+# Grid configuration output files from test runs
+*.xyz
+# Exception: the main run's grid configuration output file
+!run/output_grid.xyz
+
+# Plots
+*.png
+
+# Counts output files from test runs
+run/popdensity_*.dat
+run/pc_*.dat
+run/vaccinated_*.dat
+
+# Log files from test runs
+run/*.log
